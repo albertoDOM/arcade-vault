@@ -13,9 +13,10 @@ interface NavProps {
 export default function Nav({ user, onSignOut, pathname }: NavProps) {
   const [open, setOpen] = useState(false);
 
-  /* Biblioteca activa también en rutas de juego */
+  /* Biblioteca activa también en rutas de detalle y juego */
   const isActive = (href: string): boolean => {
     if (href === "/") return pathname === "/" || pathname.startsWith("/juego/");
+    if (href === "/juego") return pathname === "/juego";
     return pathname === href || pathname.startsWith(href + "/");
   };
 
@@ -32,6 +33,9 @@ export default function Nav({ user, onSignOut, pathname }: NavProps) {
         </Link>
 
         <div className="links">
+          <Link href="/juego" className={isActive("/juego") ? "active" : ""}>
+            Inicio
+          </Link>
           <Link href="/" className={isActive("/") ? "active" : ""}>
             Biblioteca
           </Link>
@@ -78,6 +82,13 @@ export default function Nav({ user, onSignOut, pathname }: NavProps) {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
+        <Link
+          href="/juego"
+          className={isActive("/juego") ? "active" : ""}
+          onClick={close}
+        >
+          Inicio
+        </Link>
         <Link
           href="/"
           className={isActive("/") ? "active" : ""}
