@@ -1,6 +1,6 @@
 # SPEC 03 — About Page y envío de correo
 
-**Estado:** Aprobado
+**Estado:** Implementado
 **Depende de:** 02-home-inicio
 **Fecha:** 2026-07-04
 **Objetivo:** Implementar la página `/about` portando el template `about.jsx` a Next.js
