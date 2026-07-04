@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sendContactEmail } from "./actions";
 
 /* ── Icono SVG pixel-art ── */
 function HighlightIcon({ kind }: { kind: string }) {
@@ -87,15 +88,29 @@ export default function AboutPage() {
   const [form, setForm] = useState({ name: "", email: "", msg: "" });
   const [sent, setSent] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.msg.trim()) {
       setShake(true);
       setTimeout(() => setShake(false), 400);
       return;
     }
-    setSent(form.name.trim());
+    setSending(true);
+    setError(null);
+    const result = await sendContactEmail({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      msg: form.msg.trim(),
+    });
+    setSending(false);
+    if (result.ok) {
+      setSent(form.name.trim());
+    } else {
+      setError(result.error ?? "Error al enviar el mensaje");
+    }
   };
 
   return (
@@ -190,9 +205,19 @@ export default function AboutPage() {
                     placeholder="Cuéntanos qué tienes en mente…"
                   />
                 </div>
-                <button className="btn xl press" type="submit" style={{ width: "100%" }}>
-                  ▶&nbsp; ENVIAR MENSAJE
+                <button
+                  className="btn xl press"
+                  type="submit"
+                  style={{ width: "100%" }}
+                  disabled={sending}
+                >
+                  {sending ? "ENVIANDO…" : "▶  ENVIAR MENSAJE"}
                 </button>
+                {error && (
+                  <p style={{ marginTop: 12, color: "var(--magenta)", fontFamily: "var(--mono)", fontSize: 12 }}>
+                    ⚠ {error}
+                  </p>
+                )}
               </>
             ) : (
               <div className="terminal-success">
