@@ -42,6 +42,9 @@ export default function Nav({ user, onSignOut, pathname }: NavProps) {
           <Link href="/salon" className={isActive("/salon") ? "active" : ""}>
             Salón de la Fama
           </Link>
+          <Link href="/about" className={isActive("/about") ? "active" : ""}>
+            Acerca de
+          </Link>
         </div>
 
         <div className="spacer" />
@@ -102,6 +105,13 @@ export default function Nav({ user, onSignOut, pathname }: NavProps) {
           onClick={close}
         >
           Salón de la Fama
+        </Link>
+        <Link
+          href="/about"
+          className={isActive("/about") ? "active" : ""}
+          onClick={close}
+        >
+          Acerca de
         </Link>
         <Link
           href="/auth"
